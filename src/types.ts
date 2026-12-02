@@ -23,7 +23,7 @@ export interface HardwareReport {
   usableVramGiB: number;
 }
 
-export type BuiltinModelKey = 'inkling-2-mini' | 'qwen3.8-27b-4bit' | 'qwen3.5-0.8b-wsp';
+export type BuiltinModelKey = 'inkling-2-mini' | 'qwen3.8-27b-4bit' | 'qwen3.5-0.8b-wsp' | 'qwen3.8-flash-next-nvfp4';
 /** A built-in key, or the HF repo id of a model added from the Hub search. */
 export type ModelKey = BuiltinModelKey | (string & {});
 
@@ -40,6 +40,10 @@ export interface ModelCandidate {
   dockerImage?: string;
   /** Usable VRAM this model's tier needs (selection rule). Lower = smaller model. */
   minVramGiB: number;
+  /** Overrides the --gpu-memory-utilization derived from free VRAM. */
+  gpuMemoryUtilization?: number;
+  /** Too big to fetch unasked: skipped by launch auto-download and `download all` unless chosen. */
+  explicitDownload?: boolean;
   /** Added by the user from the Hub search (stored in .procept/custom-models.json). */
   custom?: boolean;
 }

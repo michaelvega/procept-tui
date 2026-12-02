@@ -1,0 +1,3 @@
+== max-num-seqs 8
+{"c":16,"ok":16,"failed":0,"totalTps":489,"perReqTps":45.6,"latency":6.3,"maxRunning":8,"maxWaiting":8}
+{"c":64,"ok":64,"failed":0,"totalTps":491,"perReqTps":20.7,"latency":18.8,"maxRunning":8,"maxWaiting":56}

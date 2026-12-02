@@ -58,7 +58,8 @@ npm start                                     # node dist/cli.js
 ```
 
 Model keys: `inkling-2-mini`, `qwen3.8-27b-4bit`, `qwen3.5-0.8b-wsp` (small test model, never
-picked automatically).
+picked automatically), `qwen3.8-flash-next-nvfp4` (96 GB card, ~133 GB download, only when chosen;
+see `docs/runpod-qwen3.8-next.md`).
 
 | Flag | Meaning |
 | --- | --- |

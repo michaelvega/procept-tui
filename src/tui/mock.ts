@@ -39,6 +39,15 @@ const CANDIDATES: Record<ModelKey, ModelCandidate> = {
     minVramGiB: 6,
     vllmArgs: ['--max-model-len', '32768', '--language-model-only'],
   },
+  'qwen3.8-flash-next-nvfp4': {
+    key: 'qwen3.8-flash-next-nvfp4',
+    hfRepo: 'nvidia/Qwen3.8-Flash-Next-NVFP4',
+    displayName: 'Qwen3.8-Flash-Next NVFP4',
+    quantization: 'modelopt (NVFP4)',
+    minVramGiB: 90,
+    explicitDownload: true,
+    vllmArgs: ['--max-model-len', '32768', '--max-num-seqs', '8'],
+  },
 };
 
 export interface MockOptions {

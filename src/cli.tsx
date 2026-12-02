@@ -15,7 +15,7 @@ async function downloadCmd(argv: string[]): Promise<number> {
     import('./core/download.js'),
     import('./core/paths.js'),
   ]);
-  const list = Object.values(MODELS).filter((m) => want === 'all' || m.key === want);
+  const list = Object.values(MODELS).filter((m) => (want === 'all' ? !m.explicitDownload : m.key === want));
   if (!list.length) {
     process.stderr.write(`Unknown model "${want}"\n\n${USAGE}`);
     return 64;

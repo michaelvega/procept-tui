@@ -46,12 +46,19 @@ npm run dev -- --demo        # preview the UI with a mock core (no GPU needed)
 5. Press **Enter** to start vLLM (if its weights are still downloading, it waits), or pass `--auto` to start it without asking.
 6. When the server is ready, the TUI switches to the **Monitor** tab.
 
+## Qwen3.8-Flash-Next (96 GB card)
+
+`--model qwen3.8-flash-next-nvfp4` serves `nvidia/Qwen3.8-Flash-Next-NVFP4` (~133 GB, vLLM nightly, ~48 GiB of
+system RAM for the n-gram table). It is never auto-picked, and is downloaded only when chosen
+(`procept-tui download qwen3.8-flash-next-nvfp4`; `download all` skips it). RunPod steps and measured
+limits: [docs/runpod-qwen3.8-next.md](docs/runpod-qwen3.8-next.md).
+
 ## Options
 
 | Flag | Meaning |
 | --- | --- |
 | `--auto` | start vLLM without waiting for Enter |
-| `--model inkling-2-mini\|qwen3.8-27b-4bit` | force a model (the 24 GiB minimum still applies) |
+| `--model inkling-2-mini\|qwen3.8-27b-4bit\|qwen3.8-flash-next-nvfp4` | force a model (the 24 GiB minimum still applies) |
 | `--gpus 0,1` | GPU indices to serve on |
 | `--port 8000` | local port (always bound to 127.0.0.1) |
 | `--headless` | no TUI: print JSON lines and run until SIGINT/SIGTERM (implies `--auto`) |

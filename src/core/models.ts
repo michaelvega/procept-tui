@@ -82,11 +82,40 @@ export const QWEN35_08B_WSP: ModelCandidate = {
   minVramGiB: 6, // weights ~1.6 GiB + runtime + a small KV cache
 };
 
+/**
+ * nvidia/Qwen3.8-Flash-Next-NVFP4 — 125B-total / 6B-active hybrid MoE (Qwen4ExpForConditionalGeneration)
+ * plus a 51B n-gram embedding table and MTP weights, ~133 GB on disk in one repo. Needs a 96 GB
+ * Blackwell card and vLLM nightly. The n-gram ("engram") table is kept in system RAM (~48 GiB).
+ * Never picked automatically, and only downloaded when asked for.
+ */
+export const QWEN38_FLASH_NEXT: ModelCandidate = {
+  key: 'qwen3.8-flash-next-nvfp4',
+  hfRepo: 'nvidia/Qwen3.8-Flash-Next-NVFP4',
+  revision: 'fc694b54fb0174e0913e6adf86691ef85a4ead47',
+  displayName: 'Qwen3.8-Flash-Next NVFP4 (125B-A6B, needs 96 GB)',
+  quantization: 'modelopt (NVFP4)',
+  vllmArgs: [
+    '--quantization', 'modelopt',
+    '--trust-remote-code',
+    '--engram-config', '{"cpu_offload":true}',
+    '--max-model-len', '32768',
+    '--max-num-seqs', '8',
+    '--reasoning-parser', 'qwen3',
+    '--enable-auto-tool-choice',
+    '--tool-call-parser', 'qwen3_coder',
+  ],
+  dockerImage: 'vllm/vllm-openai:nightly',
+  minVramGiB: 90,
+  gpuMemoryUtilization: 0.95,
+  explicitDownload: true,
+};
+
 /** Built-in models. Only the first two take part in automatic selection (see selector.ts). */
 export const MODELS: Record<BuiltinModelKey, ModelCandidate> = {
   'inkling-2-mini': INKLING_2_MINI,
   'qwen3.8-27b-4bit': QWEN38_27B_4BIT,
   'qwen3.5-0.8b-wsp': QWEN35_08B_WSP,
+  'qwen3.8-flash-next-nvfp4': QWEN38_FLASH_NEXT,
 };
 
 export function getModel(key: ModelKey): ModelCandidate | undefined {

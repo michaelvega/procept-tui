@@ -26,10 +26,16 @@ chmod 700 "$PROCEPT_HOME"
 log() { printf '[setup-vllm] %s\n' "$*"; }
 
 if [ ! -x "$PY" ]; then
-  [ -n "$CONDA" ] || { echo "conda not found; set CONDA_EXE" >&2; exit 1; }
-  log "creating conda env at $ENV_DIR (python 3.12)"
-  # conda-forge only: avoids the Anaconda defaults-channel ToS prompt.
-  "$CONDA" create -y -q -p "$ENV_DIR" --override-channels -c conda-forge python=3.12 pip
+  if [ -n "$CONDA" ]; then
+    log "creating conda env at $ENV_DIR (python 3.12)"
+    # conda-forge only: avoids the Anaconda defaults-channel ToS prompt.
+    "$CONDA" create -y -q -p "$ENV_DIR" --override-channels -c conda-forge python=3.12 pip
+  elif command -v python3.12 >/dev/null; then
+    log "conda not found; creating venv at $ENV_DIR (python 3.12)"
+    python3.12 -m venv "$ENV_DIR"
+  else
+    echo "neither conda nor python3.12 found; set CONDA_EXE" >&2; exit 1
+  fi
 else
   log "env exists: $ENV_DIR"
 fi

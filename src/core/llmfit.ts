@@ -30,6 +30,7 @@ const LLMFIT_QUANT: Record<ModelKey, string | undefined> = {
   'inkling-2-mini': undefined, // DB default is NVFP4; `--quant NVFP4` is rejected by plan
   'qwen3.8-27b-4bit': 'AWQ-4bit',
   'qwen3.5-0.8b-wsp': undefined,
+  'qwen3.8-flash-next-nvfp4': undefined,
 };
 
 const TIMEOUT_MS = 60_000;

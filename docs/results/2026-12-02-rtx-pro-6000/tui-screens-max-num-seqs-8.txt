@@ -1,0 +1,239 @@
+##### Benchmark tab
+ ◆ procept-tui   1 Hardware & Model  2 Models  3 Serve  4 Monitor  5 Chat  6 Remote Access  7 Benchmark                                       ● ready
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Concurrency benchmark press b to run (takes ~1 min)
+ qwen3.8-flash-next-nvfp4 · 256-token replies, short prompt, thinking off · 12/2/2026, 9:20:27 PM
+
+  at once   total tok/s   per request   reply time       ok   ctx used  max ctx each  throughput
+        1            91          91.0         2.8s      1/1        278           32k  ██████░░░░░░░░░░░░░░░░░░░░░░░░
+       16           437          38.2         7.3s    16/16        278           22k  ███████████████████████████░░░
+       64           489          20.2        19.0s    64/64        278          5.4k  ██████████████████████████████
+
+ total tok/s = all requests combined (server throughput) · per request = how fast each person's reply streams (green ≥ 2× reading speed, yellow ≥
+ reading speed ≈ 8 tok/s, red slower) · reply time = one 256-token answer · ctx used = prompt + reply tokens per request in this test · max ctx each
+ = the longest conversation every request could have at that concurrency (KV cache ÷ requests, capped at the model's 32k limit)
+
+ ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ Capacity (conversation memory / KV cache)                                                                                                        │
+ │ 345,027 tokens shared by all active conversations · ≈10.5 full 32k-token chats at once                                                           │
+ │ e.g. ≈172 chats of 2k tokens, ≈43 of 8k, ≈10 of 32k. Beyond that, requests queue (Monitor → waiting) rather than fail.                           │
+ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 1-7/←→ tabs · b run 1 / 16 / 64 at once · q quit
+
+
+##### tab 1
+ ◆ procept-tui   1 Hardware & Model  2 Models  3 Serve  4 Monitor  5 Chat  6 Remote Access  7 Benchmark                                       ● ready
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Host ef20ae86b69f  │  CPU 128 cores  │  RAM 2015.4 GiB
+
+   #  GPU                                 Total     Used     Free  Util  Temp
+ ▶ 0  NVIDIA RTX PRO 6000 Blackwell Se    95.6G    89.8G     5.2G    0%   40C
+ Usable VRAM 5.2 GiB free on selected GPUs [0] · minimum 24 GiB
+
+ ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ ✖ NOT ENOUGH VRAM                                                                                                                                ║
+ ║ Need at least 24 GiB of usable VRAM, found 5.2 GiB                                                                                               ║
+ ║ Free GPU memory (stop other jobs) or pick more GPUs with --gpus, e.g. --gpus 0,1                                                                 ║
+ ║ A vLLM server is already running and holds VRAM — this is expected.                                                                              ║
+ ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 1-7/←→ tabs · q quit
+
+
+##### tab 4
+ ◆ procept-tui   1 Hardware & Model  2 Models  3 Serve  4 Monitor  5 Chat  6 Remote Access  7 Benchmark                                       ● ready
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Selected GPUs [0] · refreshed every 1.5s
+
+ GPU 0 · NVIDIA RTX PRO 6000 Blackwell Server Edition  39°C  89 W
+ util  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0%
+ mem   ████████████████████████████████████████████████████████░░░░ 89.8/95.6 GiB
+
+ ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ vLLM metrics (live)                                                                                                                              │
+ │ requests  running 0   waiting 0                                                                                                                  │
+ │ KV$   ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0.0%                                                                              │
+ │ tokens/s  prompt 0.0   generation 0.0                                                                                                            │
+ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 1-7/←→ tabs · a all GPUs · q quit
+
+
+##### tab 3
+ ◆ procept-tui   1 Hardware & Model  2 Models  3 Serve  4 Monitor  5 Chat  6 Remote Access  7 Benchmark                                       ● ready
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Phase   READY  (attached)
+ Backend python    Model qwen3.8-flash-next-nvfp4
+ Listen  127.0.0.1:8000    PID 2321
+
+ ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ │ INFO:     127.0.0.1:38790 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38800 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38816 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38832 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38842 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ (APIServer pid=2321) INFO 12-02 21:20:24 [loggers.py:347] Engine 000: Avg prompt throughput: 52.8 tokens/s, Avg generation throughput: 496.8 to… │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:38848 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38856 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38858 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38864 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38866 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38876 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38890 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:38884 - "POST /v1/chat/completions HTTP/1.1" 200 OK                                                                          │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ (APIServer pid=2321) INFO 12-02 21:20:34 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 141.5 tok… │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:41696 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ │ INFO:     127.0.0.1:57498 - "GET /metrics HTTP/1.1" 200 OK                                                                                       │
+ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 1-7/←→ tabs · s start · x stop · r restart · q quit
+
+
+{
+  "model": "qwen3.8-flash-next-nvfp4",
+  "at": "2026-12-02T21:20:27.669Z",
+  "outputTokens": 256,
+  "prompt": "Write a long story about a lighthouse keeper.",
+  "rows": [
+    {
+      "concurrency": 1,
+      "ok": 1,
+      "failed": 0,
+      "totalTokens": 256,
+      "wallSecs": 2.8129854380000006,
+      "totalTps": 91.00651448164373,
+      "perRequestTps": 91.00871584925842,
+      "meanLatencySecs": 2.812917396000001,
+      "contextUsed": 278
+    },
+    {
+      "concurrency": 16,
+      "ok": 16,
+      "failed": 0,
+      "totalTokens": 4096,
+      "wallSecs": 9.373077426,
+      "totalTps": 436.99628348722445,
+      "perRequestTps": 38.21605942873407,
+      "meanLatencySecs": 7.29053419725,
+      "contextUsed": 278
+    },
+    {
+      "concurrency": 64,
+      "ok": 64,
+      "failed": 0,
+      "totalTokens": 16384,
+      "wallSecs": 33.491377099000005,
+      "totalTps": 489.2005471010984,
+      "perRequestTps": 20.201194807132882,
+      "meanLatencySecs": 19.04526603501563,
+      "contextUsed": 278
+    }
+  ]
+}
+91929 MiB, 39, 88.46 W
+21:20:44

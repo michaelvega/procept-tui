@@ -17,12 +17,12 @@ export interface CliArgs {
   help: boolean;
 }
 
-const MODELS: ModelKey[] = ['inkling-2-mini', 'qwen3.8-27b-4bit', 'qwen3.5-0.8b-wsp'];
+const MODELS: ModelKey[] = ['inkling-2-mini', 'qwen3.8-27b-4bit', 'qwen3.5-0.8b-wsp', 'qwen3.8-flash-next-nvfp4'];
 
 export const USAGE = `procept-tui — inspect GPUs, pick a model via llmfit, serve it with vLLM, monitor it.
 
 Usage: procept-tui [options]
-       procept-tui download [inkling-2-mini | qwen3.8-27b-4bit | qwen3.5-0.8b-wsp | all] [--models-dir <path>]
+       procept-tui download [inkling-2-mini | qwen3.8-27b-4bit | qwen3.5-0.8b-wsp | qwen3.8-flash-next-nvfp4 | all] [--models-dir <path>]
 
   --auto                 start vLLM without waiting for Enter
   --model <key>          force model: ${MODELS.join(' | ')}

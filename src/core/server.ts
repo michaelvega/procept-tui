@@ -172,7 +172,7 @@ export class VllmServer extends EventEmitter {
     this.logOffset = 0;
     this.partial = '';
 
-    const util = opts.gpuMemoryUtilization ?? (await safeGpuMemoryUtilization(gpuIndices));
+    const util = opts.gpuMemoryUtilization ?? model.gpuMemoryUtilization ?? (await safeGpuMemoryUtilization(gpuIndices));
     const vargs = buildServeArgs(model, gpuIndices.length, util, opts);
     const header = `# procept: ${backend} backend, GPUs ${gpuIndices.join(',')}, --gpu-memory-utilization ${util}\n`;
     writeFileSync(paths.vllmLog, header, { flag: 'a' });

@@ -264,9 +264,10 @@ export class Controller extends EventEmitter {
   downloadMissing(): Promise<void> {
     if (!this.core.models) return Promise.resolve();
     this.refreshModels();
-    const chosen = this.state.selection?.chosen.key;
+    const chosen = this.state.selection?.chosen.key ?? this.args.model;
     const todo = this.state.models
       .filter((m) => m.status === 'missing' || m.status === 'error')
+      .filter((m) => !m.model.explicitDownload || m.model.key === chosen)
       .sort((a, b) => Number(b.model.key === chosen) - Number(a.model.key === chosen))
       .map((m) => m.model.key);
     if (!todo.length) {
